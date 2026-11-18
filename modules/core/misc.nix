@@ -117,7 +117,6 @@
       android-tools
       appimage-run
       cht-sh
-      devour
       efibootmgr
       fastfetch
       ffsend

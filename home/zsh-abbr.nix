@@ -10,7 +10,6 @@
       ":q" = "exit";
       sz = "source ~/.zshrc";
       wreboot = "efibootmgr --bootnext 0005";
-      mpv = "devour mpv";
       pifs = "πfs";
       rp = "systemctl --user restart plasma-plasmashell.service";
       ethmine = "tmuxinator start mine";
