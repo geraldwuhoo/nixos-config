@@ -11,7 +11,6 @@
       nixfmt
 
       # Standard utils, but some better
-      (btop.override { cudaSupport = config.nvidia.enable; })
       bat
       cryptsetup
       dust

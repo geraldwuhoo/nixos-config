@@ -170,8 +170,8 @@ let
           -e 's/''${NORD_TMUX_STATUS_TIME_FORMAT}/%I:%M %p/' > $out
   '';
   tmuxNordDay = pkgs.runCommand "tmux-nord-day.conf" { } ''
-    sed -e 's/\bbrightblack\b/@7@/g' -e 's/\bblack\b/brightwhite/g' \
-        -e 's/\bwhite\b/black/g' -e 's/@7@/white/g' ${tmuxNord} > $out
+    sed -e 's/\bbrightblack\b/@7@/g' -e 's/\bblack\b/colour255/g' \
+        -e 's/\bwhite\b/black/g' -e 's/@7@/colour252/g' ${tmuxNord} > $out
     echo 'set -g pane-border-style bg=default,fg=brightblack' >> $out
   '';
   # prefix-highlight fills #{prefix_highlight} into status-right once, so rerun it
@@ -208,7 +208,7 @@ let
       if [ "''${scheme##* }" = 1 ]; then
         theme=Nordic pref=prefer-dark claude=dark-ansi files=${schemeFiles.dark}
       else
-        theme=Nordic-Polar pref=default claude=light-ansi files=${schemeFiles.light}
+        theme=Nordic-Polar pref=default claude=custom:nord-day files=${schemeFiles.light}
       fi
       mkdir -p ${dirOf current}
       ln -sfn "$files" ${current}

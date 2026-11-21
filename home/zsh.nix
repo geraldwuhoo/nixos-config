@@ -68,7 +68,8 @@ in
         single-quoted-argument = "fg=yellow";
       };
       patterns = {
-        "rm*-rf*" = "fg=white,bold,bg=red";
+        # white is dark in Nord Day
+        "rm*-rf*" = "fg=255,bold,bg=red";
       };
     };
 

@@ -1,6 +1,7 @@
 { config, osConfig, pkgs, lib, ... }:
 {
   imports = [
+    ./btop.nix
     ./claude-code.nix
     ./day-night.nix
     ./deskflow.nix

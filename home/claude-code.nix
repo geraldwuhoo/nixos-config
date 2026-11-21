@@ -41,4 +41,17 @@
       disableRemoteControl = true;
     };
   };
+
+  # light-ansi backgrounds are ANSI white, dark grey in Nord Day
+  home.file.".claude/themes/nord-day.json".text = builtins.toJSON {
+    name = "Nord Day";
+    base = "light-ansi";
+    overrides = {
+      userMessageBackground = "ansi256(252)";
+      userMessageBackgroundHover = "ansi256(255)";
+      bashMessageBackgroundColor = "ansi256(252)";
+      memoryBackgroundColor = "ansi256(252)";
+      composerSidebarBackground = "ansi256(252)";
+    };
+  };
 }

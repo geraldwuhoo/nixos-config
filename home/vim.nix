@@ -133,8 +133,8 @@ in
 
       " nord puts text on ANSI 0/8 and draws it in 7/15, which only works on a
       " dark palette. In light mode, swap those roles.
-      let s:fg = {'0': '15', '7': '0', '15': '0'}
-      let s:bg = {'0': '7', '8': '15'}
+      let s:fg = {'0': '255', '7': '0', '15': '0'}
+      let s:bg = {'0': '252', '8': '255'}
       function! s:Light() abort
         let l:mode = expand('~/.local/state/day-night/current/mode')
         return filereadable(l:mode) && get(readfile(l:mode), 0, "") ==# 'light'
@@ -168,7 +168,7 @@ in
           return
         endif
         let a:palette.day = {}
-        let l:fg = extend({'8': '15'}, s:fg)
+        let l:fg = extend({'8': '255'}, s:fg)
         for l:mode in values(a:palette)
           for l:c in values(l:mode)
             if type(l:c) == v:t_list && len(l:c) >= 4
