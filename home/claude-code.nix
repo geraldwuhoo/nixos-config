@@ -22,8 +22,6 @@
         CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL = "1";
         # Client version and prompt fingerprint in the system prompt
         CLAUDE_CODE_ATTRIBUTION_HEADER = "0";
-        # No transcripts or prompt history on disk; breaks --resume and up-arrow history
-        CLAUDE_CODE_SKIP_PROMPT_HISTORY = "1";
         # Also skips the model request that names each session
         CLAUDE_CODE_DISABLE_TERMINAL_TITLE = "1";
       };
@@ -33,8 +31,7 @@
       # Otherwise every WebFetch hostname is sent to api.anthropic.com first
       skipWebFetchPreflight = true;
       attribution.sessionUrl = false;
-      # Minimum allowed; purges existing transcripts older than a day
-      cleanupPeriodDays = 1;
+      cleanupPeriodDays = 30;
       syncClaudeAiSkills = false;
       syncClaudeAiPlugins = false;
       enableArtifact = false;
