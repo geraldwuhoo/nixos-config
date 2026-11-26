@@ -29,6 +29,7 @@ in
 
   programs.zsh = {
     enable = true;
+    defaultKeymap = "viins";
 
     autosuggestion.enable = true;
 

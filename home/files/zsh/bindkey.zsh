@@ -5,6 +5,10 @@ bindkey "^u" kill-whole-line
 bindkey "^[b" emacs-backward-word
 bindkey "^[f" emacs-forward-word
 
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey "^x^e" edit-command-line
+
 magic-enter () {
   # If commands are not already set, use the defaults
   [ -z "$MAGIC_ENTER_GIT_COMMAND" ] && MAGIC_ENTER_GIT_COMMAND="git status -u . && ls -lh"
