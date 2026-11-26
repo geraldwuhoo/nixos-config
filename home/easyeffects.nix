@@ -7,7 +7,8 @@
   config = lib.mkIf config.easyeffects.enable {
     services.easyeffects = {
       enable = true;
-      preset = "HD800S (Oratory1990)";
+      # hm doesn't quote this in ExecStart
+      preset = ''"HD800S (Oratory1990)"'';
     };
   };
 }
