@@ -3,6 +3,7 @@
   imports = [
     ./btop.nix
     ./claude-code.nix
+    ./codex.nix
     ./day-night.nix
     ./deskflow.nix
     ./direnv.nix
@@ -58,6 +59,7 @@
     packages =
       with pkgs;
       [
+        bubblewrap
         hyperfine
         jellyfin-mpv-shim
         kopia

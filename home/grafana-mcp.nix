@@ -20,4 +20,5 @@
   };
 
   programs.claude-code.enableMcpIntegration = true;
+  programs.codex.enableMcpIntegration = true;
 }
