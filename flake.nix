@@ -15,6 +15,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Hydra builds darwin binaries for this branch, not for nixos-*
+    nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
+
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+
     plasma-manager = {
       url = "github:nix-community/plasma-manager/trunk";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -39,14 +47,14 @@
       nixpkgs-unstable,
       sops-nix,
       home-manager,
+      nix-darwin,
       plasma-manager,
       ...
     }@inputs:
     let
-      system = "x86_64-linux";
       overlay-unstable = final: prev: {
         unstable = import nixpkgs-unstable {
-          inherit system;
+          inherit (prev.stdenv.hostPlatform) system;
           config.allowUnfreePredicate =
             pkg:
             builtins.elem (nixpkgs.lib.getName pkg) [
@@ -70,7 +78,6 @@
           ) oldAttrs.propagatedBuildInputs;
         });
       };
-      pkgs = nixpkgs.legacyPackages.${system};
     in
     {
       nixosConfigurations = {
@@ -108,6 +115,29 @@
                 };
               }
             )
+          ];
+        };
+      };
+
+      darwinConfigurations = {
+        DarwinMBA = nix-darwin.lib.darwinSystem {
+          specialArgs = {
+            inherit inputs;
+          };
+          modules = [
+            { nixpkgs.overlays = [ overlay-unstable ]; }
+            ./hosts/DarwinMBA
+
+            home-manager.darwinModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                backupFileExtension = "bak";
+                extraSpecialArgs = { inherit inputs; };
+                users.jerry = import ./home/darwin.nix;
+              };
+            }
           ];
         };
       };

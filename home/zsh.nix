@@ -117,10 +117,6 @@ in
       # Partial line character
       PROMPT_EOL_MARK = "";
 
-      # podman socket config
-      DOCKER_SOCK = "/run/user/$UID/podman/podman.sock";
-      DOCKER_HOST = "unix://${config.programs.zsh.sessionVariables.DOCKER_SOCK}";
-
       # ctrl+w stops at certain delimiters
       WORDCHARS = "*?_-.[]~=&;!#$%^(){}<>";
 
@@ -135,10 +131,15 @@ in
       BAT_THEME_LIGHT = "OneHalfLight";
 
       # Source all k8s configs
-      KUBECONFIG = ''$(\ls ~/.kube | awk -v d="$HOME/.kube/" '/conf/ { printf "%s%s:", d,$0}')'';
+      KUBECONFIG = ''$(\ls ~/.kube 2>/dev/null | awk -v d="$HOME/.kube/" '/conf/ { printf "%s%s:", d,$0}')'';
 
       # Disable kopia autoupdate check since we manage it with nix
       KOPIA_CHECK_FOR_UPDATES = "false";
+    }
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux rec {
+      # podman socket config
+      DOCKER_SOCK = "/run/user/$UID/podman/podman.sock";
+      DOCKER_HOST = "unix://${DOCKER_SOCK}";
     };
 
     setOptions = [

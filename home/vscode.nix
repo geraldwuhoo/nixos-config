@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   programs.vscodium = {
     enable = true;
@@ -72,7 +72,6 @@
         "window.menuBarVisibility" = "toggle";
         "window.titleBarStyle" = "native";
         "window.customTitleBarVisibility" = "never";
-        "window.zoomLevel" = -1.5;
 
         # Clanker
         "claudeCode.useTerminal" = true;
@@ -96,6 +95,10 @@
 
         # Begone telemetry
         "redhat.telemetry.enabled" = false;
+      }
+      // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+        # tuned for the desktop monitor
+        "window.zoomLevel" = -1.5;
       };
     };
   };

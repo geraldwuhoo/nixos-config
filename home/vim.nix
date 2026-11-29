@@ -10,6 +10,27 @@ let
       hash = "sha256-8/nkgfxRqgDChUsnO8UVer+2HSdqws+EIuGri1yBklg=";
     };
   };
+  # Linux reads day-night.nix's mode file. On Darwin the terminal's answer to
+  # t_RB is the only source, and it arrives after startup.
+  light =
+    if pkgs.stdenv.hostPlatform.isDarwin then
+      ''
+        function! s:Light() abort
+          let l:c = matchlist(v:termrbgresp, 'rgb:\(\x\x\)\x*/\(\x\x\)\x*/\(\x\x\)')
+          return !empty(l:c) && str2nr(l:c[1], 16) * 299 + str2nr(l:c[2], 16) * 587 + str2nr(l:c[3], 16) * 114 > 128000
+        endfunction
+        augroup nord_term
+          autocmd!
+          autocmd TermResponseAll background if s:Light() | colorscheme nord | endif
+        augroup END
+      ''
+    else
+      ''
+        function! s:Light() abort
+          let l:mode = expand('~/.local/state/day-night/current/mode')
+          return filereadable(l:mode) && get(readfile(l:mode), 0, "") ==# 'light'
+        endfunction
+      '';
 in
 {
   programs.vim = {
@@ -135,11 +156,7 @@ in
       " dark palette. In light mode, swap those roles.
       let s:fg = {'0': '255', '7': '0', '15': '0'}
       let s:bg = {'0': '252', '8': '255'}
-      function! s:Light() abort
-        let l:mode = expand('~/.local/state/day-night/current/mode')
-        return filereadable(l:mode) && get(readfile(l:mode), 0, "") ==# 'light'
-      endfunction
-
+      ${light}
       " Runs again whenever the scheme reloads (:syntax on does that)
       function! s:NordColors() abort
         hi Normal guibg=NONE ctermbg=NONE

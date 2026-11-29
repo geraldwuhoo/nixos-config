@@ -1,5 +1,11 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
+  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
   ghostty = "${config.programs.ghostty.package}/bin/ghostty";
   launch = pkgs.writeShellScript "ghostty-launch" ''
     ${ghostty} +new-window || exec ${ghostty} --gtk-single-instance=true
@@ -8,36 +14,56 @@ in
 {
   programs.ghostty = {
     enable = true;
+    # The from-source package is Linux-only; this is the signed upstream .app
+    package = lib.mkIf isDarwin pkgs.ghostty-bin;
 
-    settings = {
-      theme = "light:Nord Day,dark:Nord";
-      font-family = "DejaVuSansM Nerd Font";
-      font-size = 9;
-      background-opacity = 0.9;
-      background-blur = true;
+    settings = lib.mkMerge [
+      {
+        theme = "light:Nord Day,dark:Nord";
+        font-family = "DejaVuSansM Nerd Font";
+        background-opacity = 0.9;
+        background-blur = true;
 
-      # alacritty's defaults, where ghostty's differ.
-      window-padding-x = 0;
-      window-padding-y = 0;
-      cursor-style-blink = false;
-      confirm-close-surface = false;
-      resize-overlay = "never";
-      link-previews = false;
-      scrollbar = "never";
+        # alacritty's defaults, where ghostty's differ.
+        window-padding-x = 0;
+        window-padding-y = 0;
+        cursor-style-blink = false;
+        confirm-close-surface = false;
+        resize-overlay = "never";
+        link-previews = false;
+        scrollbar = "never";
 
-      # KWin draws the titlebar instead of ghostty drawing a GTK headerbar.
-      window-decoration = "server";
+        # no-cursor keeps the block cursor at the prompt.
+        shell-integration-features = "no-cursor,no-sudo,title,no-ssh-env,no-ssh-terminfo,path";
+      }
 
-      # no-cursor keeps the block cursor at the prompt.
-      shell-integration-features = "no-cursor,no-sudo,title,no-ssh-env,no-ssh-terminfo,path";
+      (lib.mkIf isLinux {
+        font-size = 9;
 
-      # ghostty ships these binds at 1pt.
-      keybind = [
-        "ctrl+equal=increase_font_size:0.5"
-        "ctrl+plus=increase_font_size:0.5"
-        "ctrl+minus=decrease_font_size:0.5"
-      ];
-    };
+        # KWin draws the titlebar instead of ghostty drawing a GTK headerbar.
+        window-decoration = "server";
+
+        # ghostty ships these binds at 1pt.
+        keybind = [
+          "ctrl+equal=increase_font_size:0.5"
+          "ctrl+plus=increase_font_size:0.5"
+          "ctrl+minus=decrease_font_size:0.5"
+        ];
+      })
+
+      (lib.mkIf isDarwin {
+        font-size = 13;
+
+        # zsh's alt-b/alt-f and tmux's M-h/M-l need option to send escape
+        macos-option-as-alt = true;
+
+        keybind = [
+          "super+equal=increase_font_size:0.5"
+          "super+plus=increase_font_size:0.5"
+          "super+minus=decrease_font_size:0.5"
+        ];
+      })
+    ];
 
     # Nord's hues darkened to 4.5:1 on nord4
     themes."Nord Day" = {
@@ -72,11 +98,13 @@ in
   };
 
   # Launched by Meta+Return, see plasma.nix.
-  xdg.desktopEntries."ghostty-launch" = {
-    name = "ghostty +new-window";
-    exec = "${launch}";
-    noDisplay = true;
-    startupNotify = false;
-    settings."X-KDE-GlobalAccel-CommandShortcut" = "true";
+  xdg.desktopEntries = lib.mkIf isLinux {
+    "ghostty-launch" = {
+      name = "ghostty +new-window";
+      exec = "${launch}";
+      noDisplay = true;
+      startupNotify = false;
+      settings."X-KDE-GlobalAccel-CommandShortcut" = "true";
+    };
   };
 }
