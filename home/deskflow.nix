@@ -7,7 +7,7 @@
 }:
 let
   host = osConfig.networking.hostName;
-  mac = "gwu2-mbp2";
+  mac = "Geralds-Macbook-Air.local";
   layoutFile = "${config.xdg.configHome}/Deskflow/deskflow-server.conf";
   settings = {
     core = {
