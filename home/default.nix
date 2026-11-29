@@ -20,6 +20,7 @@
     ./grok-build.nix
     ./hetzner-tunnel.nix
     ./joplin.nix
+    ./kubectl.nix
     ./lf.nix
     ./mpv.nix
     ./ntfy.nix

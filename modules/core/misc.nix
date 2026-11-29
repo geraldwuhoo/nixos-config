@@ -154,7 +154,6 @@
       fluxcd
       k3d
       kind
-      kubectl
       kubectl-klock
       kubectl-ktop
       kubectl-neat

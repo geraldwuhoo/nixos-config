@@ -2,10 +2,15 @@
 {
   imports = [
     ./btop.nix
+    ./claude-code.nix
+    ./codex.nix
     ./day-night-darwin.nix
     ./direnv.nix
     ./eza.nix
+    ./gcloud.nix
     ./ghostty.nix
+    ./kubectl.nix
+    ./pulumi.nix
     ./tmux.nix
     ./vim.nix
     ./vscode.nix
