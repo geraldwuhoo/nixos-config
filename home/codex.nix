@@ -18,6 +18,7 @@
 
       # Nix store config is read-only, so the TUI can't persist folder trust
       projects."${config.home.homeDirectory}/git/contour".trust_level = "trusted";
+      projects."${config.home.homeDirectory}/git/nixos-config".trust_level = "trusted";
 
       analytics.enabled = false;
       feedback.enabled = false;
