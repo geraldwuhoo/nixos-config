@@ -6,6 +6,7 @@
     builtins.elem (lib.getName pkg) [
       "vim-trailing-whitespace"
       "vim-windowswap"
+      "zsh-abbr"
     ];
 
   nix.settings.experimental-features = [

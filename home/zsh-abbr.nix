@@ -35,6 +35,7 @@
       ntd = "nixos-rebuild test --flake \"\${HOME}/nixos#NixDesktop\"";
       nbd = "nixos-rebuild boot --flake \"\${HOME}/nixos#NixDesktop\"";
       nsx = "nixos-rebuild switch --flake \"\${HOME}/nixos#NixX230\"";
+      nsm = "sudo darwin-rebuild switch --flake \"\${HOME}/git/nixos-config#DarwinMBA\"";
       ntx = "nixos-rebuild test --flake \"\${HOME}/nixos#NixX230\"";
       nbx = "nixos-rebuild boot --flake \"\${HOME}/nixos#NixX230\"";
       nxs = "nix-shell --command zsh -p";

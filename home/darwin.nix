@@ -14,6 +14,7 @@
     ./tmux.nix
     ./vim.nix
     ./vscode.nix
+    ./zsh-abbr.nix
     ./zsh.nix
   ];
 
