@@ -40,6 +40,12 @@ in
     end
   '';
 
+  # own app unit, so the InputCapture prompt names Deskflow instead of whatever launched it
+  xdg.autostart = {
+    enable = true;
+    entries = [ "${pkgs.deskflow}/share/applications/org.deskflow.deskflow.desktop" ];
+  };
+
   # not a symlink: the GUI writes state into Deskflow.conf
   home.activation.deskflowSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] (
     lib.concatStrings (
