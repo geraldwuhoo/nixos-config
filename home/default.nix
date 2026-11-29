@@ -11,6 +11,7 @@
     ./eza.nix
     ./firefox.nix
     ./flameshot.nix
+    ./gcloud.nix
     ./ghostty.nix
     ./git.nix
     ./gpg-agent.nix
