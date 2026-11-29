@@ -25,6 +25,7 @@
     ./ntfy.nix
     ./pim.nix
     ./plasma.nix
+    ./pulumi.nix
     ./rofi.nix
     ./rsync.nix
     ./ssh.nix
