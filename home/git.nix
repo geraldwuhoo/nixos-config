@@ -21,4 +21,15 @@
       diff.sopsdiffer.textconv = "${pkgs.sops}/bin/sops -d";
     };
   };
+
+  # First `gh auth login` errors on read-only config.yml after hosts.yml is already written
+  programs.gh = {
+    enable = true;
+    # GitHub remotes go over SSH via insteadOf above
+    gitCredentialHelper.enable = false;
+    settings = {
+      git_protocol = "ssh";
+      telemetry = "disabled";
+    };
+  };
 }
